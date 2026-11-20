@@ -50,14 +50,33 @@ function groupBy(array, key) {
     }
     return result;
 }
-// console.log(groupBy(products, "Audio"))
+console.log(groupBy(products, "Audio"))
 
 const arr = [1, [2, [3, [4, [5]]]], [6, 7]];
 
-function deepFlatten(arr) {
-    arr.reduce(
-        (acc, val) => acc.concat(Array.isArray(val) ? deepFlatten(val) : val), 
+const deepFlatten = (arr) => {
+    // acc = []
+    return arr.reduce(
+        (acc, val) => acc.concat(Array.isArray(val) ? deepFlatten(val) : val),
         []
     );
 };
-console.log(deepFlatten(arr)); // [1, 2, 3, 4, 5, 6, 7]
+// console.log(deepFlatten(arr)); // [1, 2, 3, 4, 5, 6, 7]
+
+const flattenByDepth = (arr, depth) => {
+    return arr.reduce(
+        (acc, val, depth) => {
+            // acc.concat
+            let count = 0;
+            if (Array.isArray(val) && count != depth) {
+                count++;
+                deepFlatten(val)
+            }
+            else {
+                return val;
+            }
+        }
+    )
+}
+
+// console.log(flattenByDepth(arr, 2))
