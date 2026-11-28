@@ -38,19 +38,23 @@ const products = [
     { name: "AirPods", category: "Audio", price: 15000 },
 ];
 
+const keys = Object.keys(products)
+// console.log(keys)
+
 function groupBy(array, key) {
     result = {}
-    for (let i = 0; i < array.length; i++) {
-        if (array.key === key) {
-            result = array[i]
+    const objects = array.myMap((n) => {
+        if (key === n[key]) {
+            result.push(n)
         }
-        else {
-            result = array[i]
-        }
-    }
-    return result;
+
+    })
+    return result
 }
-console.log(groupBy(products, "Audio"))
+
+
+// console.log(groupBy(products, "Audio"))
+// console.log(groupBy(products, "category"));
 
 const arr = [1, [2, [3, [4, [5]]]], [6, 7]];
 
@@ -62,21 +66,49 @@ const deepFlatten = (arr) => {
     );
 };
 // console.log(deepFlatten(arr)); // [1, 2, 3, 4, 5, 6, 7]
-
+let count = 0;
 const flattenByDepth = (arr, depth) => {
     return arr.reduce(
-        (acc, val, depth) => {
-            // acc.concat
-            let count = 0;
-            if (Array.isArray(val) && count != depth) {
-                count++;
-                deepFlatten(val)
-            }
-            else {
-                return val;
-            }
-        }
+        (acc, val) => acc.concat(Array.isArray(val) && count < depth ?
+            deepFlatten(val, depth, count + 1)
+            : val
+        ), []
     )
 }
 
-// console.log(flattenByDepth(arr, 2))
+// console.log(flattenByDepth(arr, 1))
+
+// Q4
+
+// function add(a, b, c) {
+//   return a + b + c;
+// }
+
+
+
+function carry(add) {
+    const sum = 0;
+    add = (...args) => {
+        for (const arg of args) {
+            sum += arg;
+            return sum;
+        }
+    }
+    return add;
+}
+
+const curriedAdd = curry(add);
+
+// console.log(curriedAdd(1)(2)(3));   // 6
+// console.log(curriedAdd(1, 2)(3));   // 6
+// console.log(curriedAdd(1)(2, 3));   // 6
+// console.log(curriedAdd(1, 2, 3));   // 6
+
+// Q5...
+
+const deepSearch = (data, target) => {
+    function deStructure
+    for (let i = 0; i < data.length; i++) {
+        if()
+    }
+}
