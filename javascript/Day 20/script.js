@@ -97,7 +97,7 @@ function carry(add) {
     return add;
 }
 
-const curriedAdd = curry(add);
+// const curriedAdd = curry(add);
 
 // console.log(curriedAdd(1)(2)(3));   // 6
 // console.log(curriedAdd(1, 2)(3));   // 6
@@ -107,8 +107,84 @@ const curriedAdd = curry(add);
 // Q5...
 
 const deepSearch = (data, target) => {
-    function deStructure
-    for (let i = 0; i < data.length; i++) {
-        if()
+    const deStructure = (data) => {
+        for (let i = 0; i < data.length; i++) {
+            return i;
+        }
+    }
+    if (Array.isArray(data)) {
+        deStructure(data) === target;
+        return true;
+    } else if (typeof (data) === "object") {
+        deStructure(data) === target;
+        return true;
+    } else if (!Array.isArray(data) && !typeof (data) === "object" && data !== null) {
+        deStructure(data) === target;
+    } else {
+        return false;
     }
 }
+const data = {
+    user: {
+        profile: {
+            name: "Dibyo",
+            skills: ["JavaScript", "React", "Node.js"]
+        }
+    },
+    projects: [
+        { name: "Clicksy", tech: ["React", "MongoDB"] },
+        { name: "NexGear", tech: ["Node.js", "Redis"] }
+    ]
+};
+
+// console.log(deepSearch(data, "Redis"));   // true
+// console.log(deepSearch(data, "Python"));  // false
+
+
+// Q6...
+
+const multiplier = (n) => {
+    return (m) => m * n;
+}
+
+const twoX = multiplier(2);
+const hundredX = multiplier(100);
+
+// console.log(twoX(12));
+// console.log(hundredX(2))
+
+const adder = (n) => {
+    return (m) => m + n
+}
+
+const plustwo = adder(5);
+// console.log(plustwo(1));
+
+
+
+
+
+// Q7...
+function compose(...fns) {
+    for (let opration = length.fns; opration == 0; opration--) {
+        return fns[opration]
+    }
+}
+function pipe(...fns) {
+    for (let fn in fns) {
+        let result = fn
+        console.log(result);
+
+        // return fns[opration]
+    }
+}   //* executes left-to-right  */ 
+
+const addertwo = x => x + 2;
+const tenX = x => x * 10;
+const sub5 = x => x - 5;
+
+const transform1 = pipe(addertwo)
+const transform2 = compose(addertwo)
+
+console.log(transform1(10))
+// console.log(transform2(20))
