@@ -376,368 +376,355 @@ console.log(nums.myReduce((acc, n) => Math.max(acc, n)));  // 5 (no initial valu
 
 ---
 
-## Q11. Object Deep Clone
+## Q11. Chunk an Array
 
-**Concept:** Recursion, objects, arrays, spread operator (Days 1–3)
+**Concept:** Arrays, loops, slice, Math (Day 1–3)
 
-Implement `deepClone(obj)` without using `structuredClone()` or `JSON.stringify/parse`.
-
-**Input:**
-
-```javascript
-const original = {
-  name: "Dibyo",
-  skills: ["JavaScript", "React"],
-  address: { city: "Kolkata", pincode: 700001 },
-  joined: new Date("2024-01-01"),
-};
-
-const cloned = deepClone(original);
-cloned.skills.push("Node.js");
-cloned.address.city = "Delhi";
-```
-
-**After the above, `original` must remain unchanged.**
-
-**Requirements:**
-- Handle nested objects and nested arrays — both must be independently cloned.
-- Handle `Date` objects — the clone must be a new `Date`, not a reference.
-- Handle circular references — do not throw or loop infinitely.
-- Do **not** use `structuredClone()` or `JSON.stringify/parse`.
-
----
-
-## Q12. Object Diff
-
-**Concept:** Recursion, objects, comparison (Days 1–3)
-
-Write `objectDiff(obj1, obj2)` that returns a structured report of every difference between two plain objects.
+Write a function `chunk(arr, size)` that splits an array into groups of `size`.
 
 **Input:**
 
 ```javascript
-const before = { name: "Dibyo", age: 22, address: { city: "Kolkata", pin: 700001 } };
-const after  = { name: "Dibyo", age: 23, address: { city: "Delhi",   pin: 700001 }, email: "d@d.com" };
-
-objectDiff(before, after);
+chunk([1, 2, 3, 4, 5, 6, 7], 2);
+chunk([1, 2, 3, 4, 5], 3);
+chunk([1, 2, 3], 5);
 ```
 
 **Expected output:**
 
 ```javascript
-{
-  age:     { oldValue: 22,        newValue: 23 },
-  address: { city: { oldValue: "Kolkata", newValue: "Delhi" } },
-  email:   { oldValue: undefined, newValue: "d@d.com" }
-}
+[[1, 2], [3, 4], [5, 6], [7]]
+[[1, 2, 3], [4, 5]]
+[[1, 2, 3]]
 ```
 
 **Requirements:**
-- Recurse into nested objects and report changes at the deepest level.
-- Include **added** keys (present in `obj2` but not `obj1`) with `oldValue: undefined`.
-- Include **deleted** keys (present in `obj1` but not `obj2`) with `newValue: undefined`.
-- Skip keys where the value has not changed.
-- Do not mutate either input object.
+- If the array doesn't divide evenly, the last chunk holds the remaining elements.
+- Do not mutate the original array.
+- If `size` is less than 1, throw an error.
+- Handle empty arrays — return `[]`.
 
 ---
 
----
+## Q12. Remove Duplicates from an Array
 
-# 🔴 Advanced
+**Concept:** Arrays, objects, `filter`, `indexOf` (Days 1–3)
 
----
-
-## Q13. Implement a Memoization Function
-
-**Concept:** Closures, caching, higher-order functions (Days 2–3)
-
-Implement:
-
-```javascript
-function memoize(fn) {
-  // Your implementation
-}
-```
-
-**Usage:**
-
-```javascript
-const heavyCalc = (a, b) => {
-  console.log("Computing...");
-  return a * b;
-};
-
-const memo = memoize(heavyCalc);
-
-console.log(memo(10, 20)); // Computing...  200
-console.log(memo(10, 20)); // 200           ← no "Computing..." this time
-console.log(memo(5, 10));  // Computing...  50
-console.log(memo(5, 10));  // 50            ← cached
-```
-
-**Requirements:**
-- Cache results keyed by the combination of all arguments.
-- Avoid naive cache keys — `memoize(f)(1, 23)` and `memoize(f)(12, 3)` must be treated as **different** calls.
-- Do not recompute when the same arguments are seen again.
-- Preserve the `this` context of the original function.
-- The cache must be **per-instance** — each call to `memoize(fn)` creates its own independent cache.
-
----
-
-## Q14. Implement a Custom Debounce Function
-
-**Concept:** Closures, `setTimeout`, `clearTimeout`, timers (Days 3 & 6)
-
-Implement:
-
-```javascript
-function debounce(callback, delay) {
-  // Your implementation
-}
-```
-
-**Usage:**
-
-```javascript
-const search = debounce((query) => {
-  console.log("Searching:", query);
-}, 500);
-
-search("R");
-search("Re");
-search("Rea");
-search("React");
-
-// Only "Searching: React" is logged — 500 ms after the last call.
-```
-
-**Requirements:**
-- Reset the timer each time the debounced function is called.
-- Only invoke `callback` after `delay` ms of silence (no new calls).
-- Preserve all arguments passed to the debounced function.
-- Preserve the `this` context of the caller.
-- Add a `.cancel()` method on the returned function that clears any pending timer.
-
----
-
-## Q15. Implement a Custom Throttle Function
-
-**Concept:** Closures, `setTimeout`, timers, leading/trailing execution (Days 3 & 6)
-
-Implement:
-
-```javascript
-function throttle(callback, delay) {
-  // Your implementation
-}
-```
-
-**Usage:**
-
-```javascript
-const handleScroll = throttle(() => {
-  console.log("Scroll event at", Date.now());
-}, 1000);
-
-// Even if called 100 times in 3 seconds,
-// it fires at most once every 1000 ms.
-```
-
-**Requirements:**
-- Execute `callback` at most once per `delay` ms interval.
-- **Leading edge:** fire immediately on the first call.
-- **Trailing edge:** if calls arrive during the cooldown period, fire once more after the cooldown ends.
-- Preserve callback arguments and the `this` context.
-- Add a `.cancel()` method that cancels any pending trailing call.
-
----
-
-## Q16. Implement Custom `Promise.all()`
-
-**Concept:** Promises, async, event loop (Day 5)
-
-```javascript
-function myPromiseAll(promises) {
-  // Your implementation
-}
-```
-
-**Usage:**
-
-```javascript
-myPromiseAll([
-  Promise.resolve(10),
-  Promise.resolve(20),
-  Promise.resolve(30),
-]).then(console.log);
-// [10, 20, 30]
-
-myPromiseAll([
-  Promise.resolve("ok"),
-  Promise.reject(new Error("failed")),
-  Promise.resolve("also ok"),
-]).catch(err => console.log(err.message));
-// "failed"
-```
-
-**Requirements:**
-- Resolve with an array of results **in the original input order**, not arrival order.
-- Reject immediately when **any** promise rejects — do not wait for the rest.
-- Handle plain (non-promise) values mixed in with promises.
-- Resolve with `[]` for an empty input array.
-- Do **not** call native `Promise.all()` internally.
-- Use only the `Promise` constructor and `Promise.resolve()`.
-
----
-
-## Q17. Implement Custom `Promise.allSettled()`
-
-**Concept:** Promises, async, settled states (Day 5)
-
-```javascript
-function myPromiseAllSettled(promises) {
-  // Your implementation
-}
-```
-
-**Usage:**
-
-```javascript
-myPromiseAllSettled([
-  Promise.resolve("success"),
-  Promise.reject(new Error("boom")),
-  Promise.resolve(42),
-]).then(console.log);
-/*
-[
-  { status: "fulfilled", value: "success" },
-  { status: "rejected",  reason: Error("boom") },
-  { status: "fulfilled", value: 42 }
-]
-*/
-```
-
-**Requirements:**
-- **Never reject** — always resolve once every input promise has settled.
-- For fulfilled promises: `{ status: "fulfilled", value: <result> }`.
-- For rejected promises: `{ status: "rejected", reason: <error> }`.
-- Preserve original input order.
-- Handle plain values alongside promises.
-- Do **not** call native `Promise.allSettled()` internally.
-
----
-
-## Q18. Implement Custom `Promise.race()`
-
-**Concept:** Promises, async, race condition (Day 5)
-
-```javascript
-function myPromiseRace(promises) {
-  // Your implementation
-}
-```
+Write a function `removeDuplicates(arr)` that returns a new array with all duplicate values removed, keeping only the first occurrence.
 
 **Input:**
 
 ```javascript
-const slow = new Promise(resolve => setTimeout(() => resolve("slow"), 2000));
-const fast = new Promise(resolve => setTimeout(() => resolve("fast"),  500));
-const fail = new Promise((_, reject) => setTimeout(() => reject(new Error("fail")), 300));
+removeDuplicates([1, 2, 3, 2, 4, 1, 5]);
+removeDuplicates(["apple", "banana", "apple", "mango", "banana"]);
+removeDuplicates([]);
+```
 
-myPromiseRace([slow, fast, fail])
-  .catch(err => console.log(err.message));
-// "fail"  ← rejects first (300 ms < 500 ms < 2000 ms)
+**Expected output:**
+
+```javascript
+[1, 2, 3, 4, 5]
+["apple", "banana", "mango"]
+[]
 ```
 
 **Requirements:**
-- Settle (fulfil or reject) with whichever promise settles **first**.
-- Support plain values — a plain value wins immediately.
-- An empty array → the returned promise stays pending forever.
-- Do **not** call native `Promise.race()` internally.
+- Do **not** use `new Set()` — solve it using `filter` and `indexOf`.
+- Do not mutate the original array.
+- Preserve the original order of first occurrences.
+
+**Then answer:** After solving it with `filter + indexOf`, rewrite it using `Set`. Which one is simpler? Which is faster?
 
 ---
 
-## Q19. Build a Promise-Based Retry Mechanism
+## Q13. Title Case a String
 
-**Concept:** `async/await`, error handling, `setTimeout` (Day 5)
+**Concept:** String methods, `split`, `map`, `join` (Days 1–3)
 
-```javascript
-async function retry(operation, retries, delayMs) {
-  // Your implementation
-}
-```
-
-**Usage:**
-
-```javascript
-let count = 0;
-
-async function unstableAPI() {
-  count++;
-  if (count < 4) throw new Error(`Attempt ${count} failed`);
-  return "Success!";
-}
-
-retry(unstableAPI, 5, 1000).then(console.log);
-// (fails 3 times, succeeds on the 4th attempt)
-// "Success!"
-```
-
-**Requirements:**
-- Call `operation()` once initially.
-- On failure, wait `delayMs` milliseconds, then retry.
-- `retries` = number of **additional** attempts after the first (so `retries: 5` means up to 6 total calls).
-- Return the successful result as soon as `operation()` resolves.
-- If all attempts fail, throw the error from the **last** attempt.
-- Implement the delay using a `Promise` wrapping `setTimeout` — do not use external libraries.
-
----
-
-## Q20. Build a Concurrent Task Scheduler
-
-**Concept:** Promises, async/await, concurrency, closures (Day 5)
-
-Create a function that runs async tasks in parallel but caps how many run simultaneously.
-
-```javascript
-async function runWithConcurrency(tasks, limit) {
-  // Your implementation
-}
-```
+Write a function `titleCase(str)` that capitalises the first letter of every word.
 
 **Input:**
 
 ```javascript
-// Simulated async task
-function makeTask(id, duration) {
-  return () => new Promise(resolve => {
-    console.log(`Task ${id} started`);
-    setTimeout(() => {
-      console.log(`Task ${id} done`);
-      resolve(`Result ${id}`);
-    }, duration);
-  });
-}
+titleCase("hello world");
+titleCase("the quick brown fox");
+titleCase("javascript is awesome");
+titleCase("  multiple   spaces  ");
+```
 
-const tasks = [
-  makeTask(1, 2000),
-  makeTask(2, 1000),
-  makeTask(3, 3000),
-  makeTask(4,  500),
-  makeTask(5, 1500),
+**Expected output:**
+
+```javascript
+"Hello World"
+"The Quick Brown Fox"
+"Javascript Is Awesome"
+"Multiple   Spaces"       // extra spaces between words preserved
+```
+
+**Requirements:**
+- Capitalise the first letter of each word, lowercase the rest.
+- Handle multiple spaces between words without crashing.
+- Handle an empty string — return `""`.
+- Do not use any regex.
+
+---
+
+## Q14. Count Character Frequency
+
+**Concept:** Strings, loops, objects (Days 1–3)
+
+Write a function `charFrequency(str)` that counts how many times each character appears in a string.
+
+**Input:**
+
+```javascript
+charFrequency("hello");
+charFrequency("javascript");
+charFrequency("aabbcc");
+```
+
+**Expected output:**
+
+```javascript
+{ h: 1, e: 1, l: 2, o: 1 }
+{ j: 1, a: 2, v: 1, s: 1, c: 1, r: 1, i: 1, p: 1, t: 1 }
+{ a: 2, b: 2, c: 2 }
+```
+
+**Then use the result to:**
+1. Find the most frequent character.
+2. Find all characters that appear more than once.
+3. Check if two strings are anagrams of each other — same characters, same counts.
+
+```javascript
+isAnagram("listen", "silent"); // true
+isAnagram("hello", "world");   // false
+```
+
+---
+
+## Q15. Find Duplicates in an Array
+
+**Concept:** Arrays, objects, `filter` (Days 1–3)
+
+Write a function `findDuplicates(arr)` that returns only the values that appear more than once.
+
+**Input:**
+
+```javascript
+findDuplicates([1, 2, 3, 2, 4, 3, 5]);
+findDuplicates(["a", "b", "a", "c", "b", "b"]);
+findDuplicates([1, 2, 3]);
+```
+
+**Expected output:**
+
+```javascript
+[2, 3]
+["a", "b"]
+[]
+```
+
+**Requirements:**
+- Each duplicate value appears only **once** in the result — even if it repeats 3+ times.
+- Preserve the order of first duplicate occurrence.
+- Do not mutate the original array.
+
+---
+
+## Q16. Sort an Array of Objects by a Property
+
+**Concept:** `sort`, objects, comparison functions (Day 1)
+
+Write a function `sortBy(arr, key, order)` that sorts an array of objects by a given property.
+
+**Input:**
+
+```javascript
+const students = [
+  { name: "Dibyo",   marks: 88 },
+  { name: "Rahul",   marks: 72 },
+  { name: "Priya",   marks: 95 },
+  { name: "Sneha",   marks: 72 },
+  { name: "Amit",    marks: 60 },
 ];
 
-runWithConcurrency(tasks, 2).then(console.log);
-// Results in original order: ["Result 1", "Result 2", "Result 3", "Result 4", "Result 5"]
-// But at most 2 tasks ever run simultaneously.
+sortBy(students, "marks", "asc");
+sortBy(students, "marks", "desc");
+sortBy(students, "name", "asc");
+```
+
+**Expected output (marks asc):**
+
+```javascript
+[
+  { name: "Amit",  marks: 60 },
+  { name: "Rahul", marks: 72 },
+  { name: "Sneha", marks: 72 },
+  { name: "Dibyo", marks: 88 },
+  { name: "Priya", marks: 95 },
+]
 ```
 
 **Requirements:**
-- At most `limit` tasks run at any given moment.
-- As soon as one task finishes, the next one starts immediately.
-- The final resolved array must be in the **original task order**, not completion order.
-- Validate that `limit` is a positive integer — throw a `TypeError` if not.
-- Handle task failures — if a task rejects, the entire `runWithConcurrency` call rejects.
+- `order` can be `"asc"` or `"desc"`.
+- If `order` is not provided, default to `"asc"`.
+- Do not mutate the original array — return a new sorted array.
+- Handle both number and string properties.
+
+---
+
+## Q17. Rotate an Array
+
+**Concept:** Arrays, `slice`, spread operator (Days 1–3)
+
+Write a function `rotateLeft(arr, steps)` that rotates an array to the left by `steps` positions.
+Also write `rotateRight(arr, steps)` that rotates to the right.
+
+**Input:**
+
+```javascript
+rotateLeft([1, 2, 3, 4, 5], 2);
+rotateRight([1, 2, 3, 4, 5], 2);
+rotateLeft([1, 2, 3], 5);   // steps > length
+```
+
+**Expected output:**
+
+```javascript
+[3, 4, 5, 1, 2]
+[4, 5, 1, 2, 3]
+[2, 3, 1]       // 5 % 3 = 2 steps effective
+```
+
+**Requirements:**
+- Do not mutate the original array.
+- Handle `steps` greater than the array length using modulo (`%`).
+- Handle `steps = 0` — return a copy of the original.
+- Handle empty arrays — return `[]`.
+- Do not use loops — solve using only `slice` and spread.
+
+---
+
+## Q18. Zip Two Arrays
+
+**Concept:** Arrays, `map`, destructuring (Days 1–3)
+
+Write a function `zip(arr1, arr2)` that pairs elements from two arrays by index.
+Also write `unzip(pairs)` that does the reverse.
+
+**Input:**
+
+```javascript
+zip([1, 2, 3], ["a", "b", "c"]);
+zip([1, 2], ["a", "b", "c"]);     // different lengths
+unzip([[1, "a"], [2, "b"], [3, "c"]]);
+```
+
+**Expected output:**
+
+```javascript
+[[1, "a"], [2, "b"], [3, "c"]]
+[[1, "a"], [2, "b"]]              // stop at the shorter array
+[[1, 2, 3], ["a", "b", "c"]]
+```
+
+**Requirements:**
+- `zip` stops at the **shorter** array's length.
+- `unzip` takes an array of pairs and returns two separate arrays.
+- Do not mutate either input array.
+- Handle empty arrays — return `[]`.
+
+---
+
+## Q19. Student Report Generator
+
+**Concept:** `map`, `filter`, `reduce`, objects, destructuring (Days 1–3)
+
+You are given an array of student objects. Use only `map`, `filter`, and `reduce` to answer all five questions below — no `for` loops, no `forEach`.
+
+```javascript
+const students = [
+  { name: "Dibyo",   marks: 88, subject: "Maths"   },
+  { name: "Rahul",   marks: 45, subject: "Science"  },
+  { name: "Priya",   marks: 95, subject: "Maths"    },
+  { name: "Sneha",   marks: 72, subject: "English"  },
+  { name: "Amit",    marks: 38, subject: "Science"  },
+  { name: "Anjali",  marks: 60, subject: "English"  },
+  { name: "Dev",     marks: 55, subject: "Maths"    },
+];
+```
+
+Answer each of these using the array above:
+
+```javascript
+// 1. Names of all students who scored above 60
+// Expected: ["Dibyo", "Priya", "Sneha", "Anjali"]
+
+// 2. Average marks of all students
+// Expected: 64.71...
+
+// 3. The highest scorer (full object)
+// Expected: { name: "Priya", marks: 95, subject: "Maths" }
+
+// 4. Total marks scored by Maths students only
+// Expected: 88 + 95 + 55 = 238
+
+// 5. List of all students as formatted strings
+// Expected: ["Dibyo: 88 (Maths)", "Rahul: 45 (Science)", ...]
+```
+
+**Requirements:**
+- Solve each point with a **single chained expression** using `map`/`filter`/`reduce`.
+- Do not use `for`, `while`, or `forEach`.
+- Do not mutate the original `students` array.
+
+---
+
+## Q20. Simple Async/Await Practice
+
+**Concept:** `async`/`await`, Promises, `try/catch`, `setTimeout` (Day 5)
+
+**Part A — Simulate an API call**
+
+Write a function `fakeAPI(data, delay, shouldFail)` that returns a Promise:
+- After `delay` ms, it resolves with `data` if `shouldFail` is `false`.
+- After `delay` ms, it rejects with `new Error("API Error")` if `shouldFail` is `true`.
+
+```javascript
+async function fakeAPI(data, delay, shouldFail) {
+  // Your implementation
+}
+```
+
+**Part B — Consume it with async/await**
+
+Write an `async` function `loadUserData()` that:
+1. Calls `fakeAPI({ name: "Dibyo", age: 22 }, 1000, false)` and logs the result.
+2. Then calls `fakeAPI(null, 500, true)` — which will fail.
+3. Catches the error and logs `"Something went wrong: API Error"`.
+4. Logs `"Done"` at the very end, whether it succeeded or failed.
+
+```javascript
+// Expected console output:
+// { name: "Dibyo", age: 22 }
+// Something went wrong: API Error
+// Done
+```
+
+**Part C — Run two calls in parallel**
+
+Write `loadBothUsers()` that calls:
+- `fakeAPI({ name: "User 1" }, 2000, false)`
+- `fakeAPI({ name: "User 2" }, 1000, false)`
+
+**both at the same time** (not one after the other), then logs both results.
+
+**Requirements:**
+- Use `async/await` throughout — no `.then()` or `.catch()` chaining.
+- Use `try/catch/finally` for error handling in Part B.
+- Use `Promise.all` in Part C to run both calls simultaneously.
+- The total time for Part C should be ~2000 ms, not ~3000 ms.
 
 ---
 
@@ -745,9 +732,8 @@ runWithConcurrency(tasks, 2).then(console.log);
 
 | Phase | Questions | Focus |
 |-------|-----------|-------|
-| 🟡 Intermediate | Q1 → Q6 | HOFs, closures, recursion, function factories |
-| 🟠 Intermediate–Advanced | Q7 → Q12 | Composition, templates, parsing, deep cloning |
-| 🔴 Advanced | Q13 → Q20 | Memoize, debounce, throttle, Promises, concurrency |
+| 🟡 Intermediate | Q1 → Q10 | HOFs, closures, recursion, function factories, templates, parsing |
+| 🟡 Intermediate | Q11 → Q20 | Arrays, strings, objects, sorting, async basics |
 
 ---
 
@@ -755,31 +741,29 @@ runWithConcurrency(tasks, 2).then(console.log);
 
 Track each question as you finish it.
 
-### 🟡 Intermediate
+### Q1 → Q10 (Intermediate)
 - [ ] Q1. Custom `forEach`, `map`, `filter`
 - [ ] Q2. GroupBy using `reduce`
 - [ ] Q3. Flatten array to any depth + `flattenByDepth`
 - [ ] Q4. Currying function
 - [ ] Q5. Deep object search
 - [ ] Q6. Multiplier & Adder function factories
-
-### 🟠 Intermediate → Advanced
 - [ ] Q7. Function composition (`compose` + `pipe`)
 - [ ] Q8. Custom template engine
 - [ ] Q9. URL query string parser
 - [ ] Q10. Custom `reduce` + 5 use cases
-- [ ] Q11. Deep clone object
-- [ ] Q12. Object diff
 
-### 🔴 Advanced
-- [ ] Q13. Memoization
-- [ ] Q14. Debounce
-- [ ] Q15. Throttle (with leading + trailing edge)
-- [ ] Q16. Custom `Promise.all()`
-- [ ] Q17. Custom `Promise.allSettled()`
-- [ ] Q18. Custom `Promise.race()`
-- [ ] Q19. Promise retry mechanism
-- [ ] Q20. Concurrent task scheduler
+### Q11 → Q20 (Intermediate)
+- [ ] Q11. Chunk an array
+- [ ] Q12. Remove duplicates
+- [ ] Q13. Title case a string
+- [ ] Q14. Character frequency + anagram check
+- [ ] Q15. Find duplicates
+- [ ] Q16. Sort array of objects by property
+- [ ] Q17. Rotate an array
+- [ ] Q18. Zip and unzip arrays
+- [ ] Q19. Student report generator
+- [ ] Q20. Async/await practice
 
 ---
 
@@ -797,16 +781,16 @@ Track each question as you finish it.
 | 8 | String + regex — template interpolation engine |
 | 9 | String parsing — URL structure, URL decoding, duplicate keys |
 | 10 | `reduce` internals — accumulator, initial value, edge cases |
-| 11 | Deep recursion — cloning with Date support, circular refs |
-| 12 | Recursive comparison — structural diff of two objects |
-| 13 | Memoization — closure-based cache, argument key strategy |
-| 14 | Debounce — `setTimeout` / `clearTimeout` pattern |
-| 15 | Throttle — leading + trailing edge, timer management |
-| 16 | Promise internals — `Promise.all` reimplemented |
-| 17 | Promise internals — `Promise.allSettled` reimplemented |
-| 18 | Promise internals — `Promise.race` reimplemented |
-| 19 | `async/await` + error handling — retry with delay |
-| 20 | Concurrency control — task queue with max parallelism |
+| 11 | `slice` — split array into chunks |
+| 12 | `filter` + `indexOf` — remove duplicates without Set |
+| 13 | String methods — `split`, `map`, `join` for title case |
+| 14 | Objects as frequency maps — character counting |
+| 15 | Frequency map — find values appearing more than once |
+| 16 | `sort` comparator — sorting objects by property |
+| 17 | `slice` + spread — array rotation with modulo |
+| 18 | `map` + destructuring — zip and unzip arrays |
+| 19 | Chaining `map`/`filter`/`reduce` — data transformation pipeline |
+| 20 | `async`/`await`, `try/catch/finally`, `Promise.all` basics |
 
 ---
 
@@ -814,10 +798,10 @@ Track each question as you finish it.
 
 After completing all 20 questions you should be able to:
 
-- Write **custom higher-order array methods** without relying on built-ins — this is asked in almost every JS interview.
-- Use **closures** to build private state, caches, and function factories.
-- Write **recursive** solutions for deep data structures.
-- Understand **how `reduce` works at the core** and use it for any kind of transformation.
-- Build **debounce** and **throttle** — patterns you will use in every real frontend project.
-- Understand **how Promises work internally** — this makes React's `useEffect` data fetching, Express async route handlers, and all API error handling far less mysterious.
-- **Control concurrency** — a critical backend skill for Express and Node.js.
+- Write **custom higher-order array methods** without relying on built-ins.
+- Use **closures** to build private state and function factories.
+- Write **recursive** solutions for nested data structures.
+- Understand **how `reduce` works at the core** and use it for any transformation.
+- Manipulate **strings and arrays** confidently using built-in methods.
+- **Sort, filter, chunk, rotate, and zip** arrays — all common interview questions.
+- Use **`async/await`** to write clean asynchronous code with proper error handling.
