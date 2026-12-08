@@ -2,15 +2,15 @@ const mongoose = require("mongoose");
 
 const noteSchema = new mongoose.Schema({
     title: {
-        typeof: String,
+        type: String,
         required: true
     },
     description: {
-        typeof: String,
-        required: true
+        type: String,
+        required: true,
     },
     marksAsDone: {
-        typeof: Boolean,
+        type: Boolean,
         default: false
     },
 });

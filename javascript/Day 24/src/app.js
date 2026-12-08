@@ -1,9 +1,9 @@
 const express = require("express");
 const app = express();
-const userRouter = require("./routes/note.routes.js");
+const notesRouter = require("./routes/note.routes.js");
 
 app.use(express.json());
 
-app.use("/api/note",userRouter);
+app.use("/api/note", notesRouter);
 
 module.exports = app;

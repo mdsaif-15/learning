@@ -16,9 +16,8 @@ async function createNote(req, res) {
         note: note
     })
 }
-
 async function getNoteById(req, res) {
-    const { id } = req.body;
+    const { id } = req.params;
     if (!id) {
         return res.status(401).json({
             message: "id is required"
@@ -31,22 +30,26 @@ async function getNoteById(req, res) {
     })
 }
 async function updateNoteById(req, res) {
-    const { id, newdescription } = req.body;
-    if (!id || !newdescription) {
+    const { id } = req.params;
+    const { title, description } = req.body
+    if (!id ) {
         return res.status(401).json({
-            message: "Id and Description is required"
+            message: "Id is required"
         })
     }
-    const note = await noteModel.findByIdAndUpdate(
-        id, { $set: { description: newdescription } }
+
+    await noteModel.findByIdAndUpdate(
+        id, {title, description}
     )
+
+    const newNote = await noteModel.findById(id);
     res.status(200).json({
         message: "Updated successfully",
-        note: note
+        note: newNote
     })
 }
 async function deleteNoteById(req, res) {
-    const { id } = req.body;
+    const { id } = req.params;
     if (!id) {
         return res.status(401).json({
             message: "Id is required"
@@ -59,9 +62,19 @@ async function deleteNoteById(req, res) {
     })
 }
 
-module.exports({
+async function getAllNotes(req,res) {
+    const notes = await noteModel.find();
+
+    res.status(200).json({
+        message: "All notes fetched Successfully",
+        notes: notes,
+    });
+}
+
+module.exports = {
     createNote,
     getNoteById,
     updateNoteById,
-    deleteNoteById
-})
+    deleteNoteById,
+    getAllNotes
+}
