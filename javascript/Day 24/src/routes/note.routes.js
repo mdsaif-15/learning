@@ -1,10 +1,13 @@
 const express = require("express");
 const userRouter = express.Router();
 
-const { createNote,
-    getNoteById,
-    updateNoteById,
-    deleteNoteById } = require("../controller/note.controller.js");
+const
+    {
+        createNote,
+        getNoteById,
+        updateNoteById,
+        deleteNoteById
+    } = require("../controller/note.controller.js");
 
 userRouter.post("/createNote", createNote);
 userRouter.get("/getNoteById", getNoteById);
