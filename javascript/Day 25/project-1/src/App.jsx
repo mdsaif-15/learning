@@ -3,12 +3,12 @@ import { Route, Routes } from "react-router-dom";
 import Home from "./components/pages/Home.jsx";
 import About from "./components/pages/About.jsx";
 import Product from "./components/pages/Product.jsx";
-import Men from "./components/pages/Men.jsx";
+import Men from "./components/pages/Men.js";
 import Women from "./components/pages/Women.jsx";
 import Navbar from "./components/Navbar.jsx";
 import Courses from "./components/pages/Courses.jsx";
 import AnyCourse from "./components/pages/AnyCourse.jsx";
-import CourseDetails from "./components/pages/CourseDetails.jsx";
+import CourseDetails from "./components/pages/CourseDetails.js";
 import NotFound from "./components/pages/NotFound.jsx";
 
 const App = () => {
