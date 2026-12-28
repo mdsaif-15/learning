@@ -14,7 +14,7 @@ const Home = () => {
         </div>
         <div className="image-div">
             <image>
-                
+
             </image>
         </div>
     </>)
