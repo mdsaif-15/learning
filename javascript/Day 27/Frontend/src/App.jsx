@@ -5,7 +5,7 @@ const App = () => {
   const [data, setData] = useState([]);
 
   const getData = async () => {
-    const res = await axios.get("http://localhost:5000/data")
+    const res = await axios.get("http://localhost:3000/data")
     console.log(res)
     setData(res.data.data);
   };
